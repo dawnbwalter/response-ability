@@ -166,7 +166,8 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .prose table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 16px; display: block; overflow-x: auto; }
 .prose td, .prose th { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
 .prose::after { content: ""; display: block; clear: both; }
-.prose a[href$=".pdf"]::after { content: " (PDF)"; font-size: 0.8em; }
+.prose a[href$=".pdf"]::after { content: " [PDF]"; font-size: 0.8em; white-space: nowrap; }
+.prose a[href$=".pdf"][data-size]::after { content: " [PDF, " attr(data-size) "]"; }
 
 /* Search page */
 .search-hero { background: var(--indigo); padding: 32px 0 48px; }
