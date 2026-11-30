@@ -289,3 +289,10 @@ mark { background: #FFD9BF; color: var(--ink); padding: 0 2px; border-radius: 3p
 
 /* "Show all results" link when a search filter is on */
 .r-summary .linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Linked images that float beside text: float the link itself, so keyboard focus outlines the image, not the first letter of the paragraph */
+.prose a:has(> img.wrap-img) { float: right; display: block; width: min(220px, 40%); margin: 0.3em 0 0.8em 1.6em; border-radius: 14px; }
+.prose a:has(> img.wrap-img) > img.wrap-img { float: none; width: 100%; margin: 0; }
+.prose figure.float a { display: block; border-radius: 14px; }
+.prose a:has(> img):focus-visible { outline-offset: 3px; }
+@media (max-width: 600px) { .prose a:has(> img.wrap-img) { width: 40%; margin-left: 1em; } }
